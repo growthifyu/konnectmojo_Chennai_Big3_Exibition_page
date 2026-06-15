@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sanyog iCRM | Interior Business Command Center by KonnectMojo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    /* ── Tokens ─────────────────────────────────────────── */
+    :root {
+      --c-deep:    #04174f;
+      --c-navy:    #0b2d9e;
+      --c-blue:    #1a52e8;
+      --c-bright:  #3d8bff;
+      --c-ice:     #f0f7ff;
+      --c-amber:   #ff9500;
+      --c-flame:   #ff4f00;
+      --c-ink:     #0d1a2e;
+      --c-slate:   #5a6e8a;
+      --c-mist:    #e8f1fb;
+      --c-line:    rgba(11,45,158,.1);
+      --c-glass:   rgba(255,255,255,.82);
+      --c-glass2:  rgba(255,255,255,.6);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --shadow-xs: 0 4px 16px rgba(4,23,79,.07);
+      --shadow-sm: 0 12px 40px rgba(4,23,79,.1);
+      --shadow-md: 0 24px 64px rgba(4,23,79,.14);
+      --shadow-lg: 0 40px 100px rgba(4,23,79,.2);
+      --shadow-orange: 0 16px 48px rgba(255,149,0,.22);
+      --shadow-blue:   0 16px 48px rgba(26,82,232,.24);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+      background: #ffffff;
+      color: var(--c-ink);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    .wrap { width: min(1180px, 100%); margin-inline: auto; padding-inline: 24px; }
+
+    .bg-canvas {
+      position: fixed; inset: 0; z-index: -2;
+      background: #ffffff;
+    }
+
+    .bg-grid {
+      display: none;
+    }
+
+    /* Centered brand */
+    .site-logo {
+      padding: 34px 0 6px;
+      text-align: center;
+    }
+
+    .site-logo-card {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      backdrop-filter: none;
+    }
+
+    .site-logo-img {
+      width: min(250px, 72vw);
+      height: auto;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      font-family: inherit; font-size: 15px; font-weight: 800; line-height: 1;
+      white-space: nowrap; cursor: pointer; border: none; border-radius: 999px;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease, color .18s ease;
+    }
+    .btn svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; fill: none; flex-shrink: 0; transition: transform .18s ease; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:hover svg { transform: translate(2px,-2px); }
+    .btn:active { transform: translateY(0); }
+    .btn-primary { padding: 14px 24px; color: #fff; background: linear-gradient(135deg, var(--c-blue), var(--c-deep) 120%); box-shadow: var(--shadow-blue); }
+    .btn-primary:hover { box-shadow: 0 24px 56px rgba(26,82,232,.34); }
+    .btn-ghost { padding: 14px 24px; color: var(--c-navy); background: rgba(255,255,255,.88); border: 1.5px solid var(--c-line); box-shadow: var(--shadow-xs); }
+    .btn-ghost:hover { color: #fff; background: linear-gradient(135deg, var(--c-amber), var(--c-flame)); border-color: transparent; box-shadow: var(--shadow-orange); }
+    .btn-lg { padding: 17px 30px; font-size: 16px; }
+    .btn-orange { padding: 17px 30px; color: #fff; background: linear-gradient(135deg, var(--c-amber), var(--c-flame)); box-shadow: var(--shadow-orange); font-size: 16px; }
+    .btn-orange:hover { box-shadow: 0 24px 56px rgba(255,79,0,.34); }
+    .btn-white { padding: 18px 34px; font-size: 16px; color: var(--c-deep); background: #fff; box-shadow: 0 20px 48px rgba(0,0,0,.18); }
+    .btn-white:hover { box-shadow: 0 28px 64px rgba(0,0,0,.26); }
+    .btn-outline-white { padding: 18px 34px; font-size: 16px; color: #fff; background: rgba(255,255,255,.1); border: 1.5px solid rgba(255,255,255,.3); backdrop-filter: blur(12px); }
+    .btn-outline-white:hover { color: var(--c-deep); background: #fff; border-color: transparent; }
+
+    /* Hero */
+    .hero { padding: 54px 0 120px; text-align: center; }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px;
+      font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em;
+      color: var(--c-navy); background: rgba(26,82,232,.07); border: 1px solid rgba(26,82,232,.12);
+      border-radius: 999px; margin-bottom: 28px;
+    }
+    .hero-eyebrow-dot { width: 6px; height: 6px; background: linear-gradient(135deg, var(--c-amber), var(--c-flame)); border-radius: 50%; }
+    .hero-h1 { font-size: clamp(46px,6.5vw,82px); font-weight: 900; line-height: .97; letter-spacing: -.02em; color: var(--c-deep); max-width: 960px; margin: 0 auto 26px; }
+    .hero-h1 .grad {
+      display: inline-block;
+      padding: 0;
+      color: transparent;
+      background: linear-gradient(110deg, #0b2dff 0%, #1f6fff 42%, #ff7a00 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      filter: saturate(1.2) contrast(1.08);
+      text-shadow: 0 16px 34px rgba(26,82,232,.2);
+    }
+    .hero-sub { font-size: clamp(17px,2vw,21px); font-weight: 500; line-height: 1.7; color: var(--c-slate); max-width: 780px; margin: 0 auto 36px; }
+    .hero-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 56px; }
+    .chip { display: inline-flex; align-items: center; gap: 7px; padding: 9px 15px; font-size: 13px; font-weight: 700; color: var(--c-navy); background: rgba(255,255,255,.9); border: 1px solid var(--c-line); border-radius: 999px; box-shadow: var(--shadow-xs); }
+    .chip-dot { width: 6px; height: 6px; background: linear-gradient(135deg, var(--c-blue), var(--c-bright)); border-radius: 50%; }
+
+    /* Choice cards */
+    .choice-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 20px; max-width: 900px; margin-inline: auto; }
+    .choice-card { position: relative; border-radius: var(--radius-lg); overflow: hidden; padding: 36px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 28px; transition: transform .2s ease, box-shadow .2s ease; }
+    .choice-card:hover { transform: translateY(-8px); }
+    .choice-card-blue { background: linear-gradient(155deg, rgba(255,255,255,.97), rgba(240,247,255,.88)), linear-gradient(135deg, rgba(26,82,232,.08), transparent 60%); border: 1px solid rgba(26,82,232,.12); box-shadow: 0 2px 0 0 rgba(26,82,232,.18) inset, var(--shadow-md); }
+    .choice-card-blue:hover { box-shadow: 0 2px 0 0 rgba(26,82,232,.18) inset, var(--shadow-lg); }
+    .choice-card-orange { background: linear-gradient(155deg, rgba(255,255,255,.97), rgba(255,248,240,.88)), linear-gradient(135deg, rgba(255,149,0,.08), transparent 60%); border: 1px solid rgba(255,149,0,.16); box-shadow: 0 2px 0 0 rgba(255,149,0,.22) inset, var(--shadow-md); }
+    .choice-card-orange:hover { box-shadow: 0 2px 0 0 rgba(255,149,0,.22) inset, var(--shadow-lg); }
+    .choice-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--c-blue), var(--c-bright)); }
+    .choice-card-orange::before { background: linear-gradient(90deg, var(--c-flame), var(--c-amber)); }
+    .card-badge { display: inline-flex; width: fit-content; padding: 5px 11px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .07em; border-radius: 999px; }
+    .badge-blue { color: var(--c-navy); background: rgba(26,82,232,.08); border: 1px solid rgba(26,82,232,.12); }
+    .badge-orange { color: #7a2e00; background: rgba(255,149,0,.1); border: 1px solid rgba(255,149,0,.18); }
+    .card-icon-row { display: flex; align-items: center; justify-content: center; gap: 16px; }
+    .card-icon { width: 60px; height: 60px; border-radius: var(--radius-sm); display: grid; place-items: center; flex-shrink: 0; color: #fff; }
+    .card-icon svg { width: 26px; height: 26px; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .icon-blue { background: linear-gradient(135deg, var(--c-bright), var(--c-deep)); box-shadow: var(--shadow-blue); }
+    .icon-orange { background: linear-gradient(135deg, var(--c-amber), var(--c-flame)); box-shadow: var(--shadow-orange); }
+    .card-title { font-size: clamp(24px,2.8vw,32px); font-weight: 900; color: var(--c-deep); letter-spacing: -.01em; line-height: 1.1; }
+    .card-body { font-size: 16px; line-height: 1.72; color: var(--c-slate); }
+    .card-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .card-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; font-weight: 600; color: var(--c-ink); line-height: 1.4; text-align: left; }
+    .card-list li::before { content: ''; width: 18px; height: 18px; flex-shrink: 0; border-radius: 50%; background: linear-gradient(135deg, rgba(26,82,232,.15), rgba(26,82,232,.08)); border: 1px solid rgba(26,82,232,.18); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8l4 4 6-6' stroke='%231a52e8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: center; background-size: 12px; margin-top: 1px; }
+    .choice-card-orange .card-list li::before { background: linear-gradient(135deg, rgba(255,149,0,.15), rgba(255,149,0,.08)); border-color: rgba(255,149,0,.22); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8l4 4 6-6' stroke='%23ff9500' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: center; background-size: 12px; }
+
+    /* Client logos */
+    .client-logos { padding: 0 0 118px; }
+    .client-logo-panel {
+      position: relative;
+      overflow: hidden;
+      padding: 24px 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+    .client-logo-head {
+      margin: 0 auto 24px;
+      padding-inline: 24px;
+      text-align: center;
+    }
+    .client-logo-kicker {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 13px;
+      color: var(--c-navy);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      background: rgba(26,82,232,.07);
+      border: 1px solid rgba(26,82,232,.11);
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .client-logo-head h2 {
+      color: var(--c-deep);
+      font-size: clamp(24px,3vw,36px);
+      font-weight: 900;
+      line-height: 1.12;
+      letter-spacing: -.02em;
+    }
+    .logo-marquee {
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+    }
+    .logo-track {
+      display: flex;
+      width: max-content;
+      animation: logoScroll 58s linear infinite;
+    }
+    .client-logo-panel:hover .logo-track { animation-play-state: paused; }
+    .logo-set {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding-right: 16px;
+    }
+    .client-logo-card {
+      display: grid;
+      width: 158px;
+      height: 92px;
+      place-items: center;
+      padding: 16px;
+      background: rgba(255,255,255,.92);
+      border: 1px solid rgba(11,45,158,.08);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-xs);
+      flex: 0 0 auto;
+    }
+    .client-logo-card img {
+      max-width: 100%;
+      max-height: 58px;
+      object-fit: contain;
+    }
+    @keyframes logoScroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* Features */
+    .features { padding: 0 0 118px; }
+    .section-tag { display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .09em; color: var(--c-navy); background: rgba(26,82,232,.07); border: 1px solid rgba(26,82,232,.11); border-radius: 999px; margin-bottom: 14px; }
+    .section-h { font-size: clamp(32px,4.2vw,50px); font-weight: 900; letter-spacing: -.02em; line-height: 1.1; color: var(--c-deep); margin-bottom: 10px; }
+    .section-sub { font-size: 17px; line-height: 1.7; color: var(--c-slate); max-width: 640px; margin-inline: auto; }
+    .section-head { margin-bottom: 44px; text-align: center; }
+    .feature-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+    .feat-card { position: relative; padding: 28px; border-radius: var(--radius-md); background: rgba(255,255,255,.9); border: 1px solid rgba(11,45,158,.07); box-shadow: var(--shadow-xs); backdrop-filter: blur(16px); overflow: hidden; text-align: center; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+    .feat-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); border-color: rgba(26,82,232,.16); }
+    .feat-card::before { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--c-blue), var(--c-amber)); opacity: 0; transition: opacity .2s ease; }
+    .feat-card:hover::before { opacity: 1; }
+    .feat-card::after { content: ''; position: absolute; top: 0; right: 0; width: 80px; height: 80px; background: radial-gradient(circle at top right, rgba(61,139,255,.1), transparent 70%); pointer-events: none; }
+    .feat-icon { width: 48px; height: 48px; border-radius: var(--radius-sm); display: grid; place-items: center; margin: 0 auto 18px; color: var(--c-blue); background: linear-gradient(135deg, rgba(26,82,232,.1), rgba(61,139,255,.06)); border: 1px solid rgba(26,82,232,.11); }
+    .feat-icon svg { width: 22px; height: 22px; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .feat-card h3 { font-size: 17px; font-weight: 800; color: var(--c-ink); margin-bottom: 10px; line-height: 1.3; }
+    .feat-card p { font-size: 14px; line-height: 1.65; color: var(--c-slate); }
+
+    /* How it works */
+    .how { padding: 0 0 118px; }
+    .steps { display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; position: relative; }
+    .steps::before { content: ''; position: absolute; top: 36px; left: calc(12.5% + 12px); right: calc(12.5% + 12px); height: 1px; background: linear-gradient(90deg, var(--c-blue), var(--c-amber)); opacity: .22; }
+    .step { text-align: center; position: relative; }
+    .step-num { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; margin: 0 auto 18px; font-size: 18px; font-weight: 900; color: #fff; background: linear-gradient(135deg, var(--c-blue), var(--c-deep)); box-shadow: var(--shadow-blue); position: relative; z-index: 1; }
+    .step-num.amber { background: linear-gradient(135deg, var(--c-amber), var(--c-flame)); box-shadow: var(--shadow-orange); }
+    .step h4 { font-size: 16px; font-weight: 800; color: var(--c-deep); margin-bottom: 8px; }
+    .step p { font-size: 13px; line-height: 1.65; color: var(--c-slate); }
+
+    /* Trust */
+    .trust { padding: 0 0 118px; }
+    .trust-card { border-radius: var(--radius-lg); padding: 36px 40px; background: linear-gradient(135deg, rgba(255,255,255,.97), rgba(240,247,255,.92)); border: 1px solid rgba(26,82,232,.1); box-shadow: var(--shadow-sm); display: grid; grid-template-columns: 1fr; justify-items: center; align-items: center; gap: 20px; text-align: center; }
+    .trust-icon { width: 52px; height: 52px; border-radius: var(--radius-sm); display: grid; place-items: center; background: linear-gradient(135deg, var(--c-amber), var(--c-flame)); box-shadow: var(--shadow-orange); color: #fff; flex-shrink: 0; }
+    .trust-icon svg { width: 24px; height: 24px; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .trust-text { font-size: clamp(17px,2vw,21px); font-weight: 800; color: var(--c-deep); line-height: 1.45; }
+    .trust-text em { font-style: normal; background: linear-gradient(130deg, var(--c-blue), var(--c-bright)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .trust-badge { padding: 10px 16px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .07em; color: var(--c-slate); background: rgba(255,255,255,.8); border: 1px solid var(--c-line); border-radius: 999px; white-space: nowrap; }
+
+    /* Final CTA */
+    .final { padding: 0 0 104px; }
+    .final-panel { position: relative; border-radius: var(--radius-lg); overflow: hidden; padding: clamp(48px,7vw,80px); text-align: center; color: #fff; background: linear-gradient(160deg, rgba(255,149,0,.28) 0%, transparent 36%), linear-gradient(135deg, #050f2e 0%, #0a2490 52%, #1760e8 100%); box-shadow: 0 48px 120px rgba(4,23,79,.36); }
+    .final-panel::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px); background-size: 48px 48px; pointer-events: none; }
+    .final-panel::after { content: ''; position: absolute; inset: 1px; border-radius: calc(var(--radius-lg) - 1px); border: 1px solid rgba(255,255,255,.14); pointer-events: none; }
+    .final-inner { position: relative; z-index: 1; }
+    .final-label { display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .09em; color: rgba(255,255,255,.9); background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2); border-radius: 999px; margin-bottom: 24px; }
+    .final-h { font-size: clamp(34px,5vw,60px); font-weight: 900; letter-spacing: -.02em; line-height: 1.07; margin-bottom: 16px; }
+    .final-sub { font-size: clamp(16px,1.8vw,19px); font-weight: 500; color: rgba(255,255,255,.72); line-height: 1.65; max-width: 600px; margin: 0 auto 40px; }
+    .final-btns { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    /* Footer */
+    .footer { padding: 28px 0; border-top: 1px solid var(--c-line); }
+    .footer-inner { display: flex; align-items: center; justify-content: center; gap: 18px; flex-wrap: wrap; text-align: center; }
+    .footer-brand { display: flex; align-items: center; gap: 10px; }
+    .footer-logo { height: 28px; width: auto; opacity: .8; }
+    .footer-text { font-size: 13px; color: var(--c-slate); }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a { font-size: 13px; font-weight: 600; color: var(--c-slate); transition: color .15s ease; }
+    .footer-links a:hover { color: var(--c-blue); }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .feature-grid { grid-template-columns: repeat(2,1fr); }
+      .steps        { grid-template-columns: repeat(2,1fr); }
+      .steps::before { display: none; }
+    }
+    @media (max-width: 768px) {
+      .choice-grid { grid-template-columns: 1fr; }
+      .trust-card  { grid-template-columns: 1fr; }
+      .trust-badge { width: fit-content; }
+      .hero-h1 { font-size: 42px; }
+    }
+    @media (max-width: 600px) {
+      .site-logo { padding-top: 24px; }
+      .hero { padding: 42px 0 84px; }
+      .client-logos { padding-bottom: 84px; }
+      .features,
+      .how,
+      .trust { padding-bottom: 84px; }
+      .final { padding-bottom: 76px; }
+      .client-logo-panel { padding: 24px 0; }
+      .client-logo-card { width: 132px; height: 82px; padding: 14px; }
+      .client-logo-card img { max-height: 50px; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .steps        { grid-template-columns: 1fr; }
+      .final-btns   { flex-direction: column; }
+      .footer-inner { flex-direction: column; text-align: center; }
+      .footer-links { justify-content: center; }
+      .chip         { width: 100%; justify-content: center; }
+      .hero-chips   { flex-direction: column; }
+      .choice-card  { padding: 28px; }
+    }
+
+    /* Animations */
+    @media (prefers-reduced-motion: no-preference) {
+      .fade-up { opacity: 0; transform: translateY(24px); animation: fadeUp .7s ease forwards; }
+      .fade-up-d1 { animation-delay: .1s; }
+      .fade-up-d2 { animation-delay: .2s; }
+      .fade-up-d3 { animation-delay: .3s; }
+      .fade-up-d4 { animation-delay: .4s; }
+      @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .logo-track { animation: none; }
+      .logo-marquee { overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-canvas" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="site-logo" aria-label="Sanyog iCRM">
+    <div class="wrap">
+      <div class="site-logo-card">
+        <img src="Assets/sanyog%20png.png" alt="Sanyog iCRM by KonnectMojo" class="site-logo-img">
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-eyebrow fade-up">
+          <span class="hero-eyebrow-dot" aria-hidden="true"></span>
+          Premium CRM for Interior Businesses
+        </div>
+        <h1 class="hero-h1 fade-up fade-up-d1">
+          One System to Run Your<br>
+          <span class="grad">Interior Business</span>
+        </h1>
+        <p class="hero-sub fade-up fade-up-d2">
+          Sanyog iCRM brings your leads, BOQs, projects, vendors, payments, and team
+          under one roof, so you stop chasing WhatsApp threads and Excel sheets.
+        </p>
+        <div class="hero-chips fade-up fade-up-d3" aria-label="Key capabilities">
+          <span class="chip"><span class="chip-dot" aria-hidden="true"></span>Lead Pipeline</span>
+          <span class="chip"><span class="chip-dot" aria-hidden="true"></span>BOQ &amp; Proposals</span>
+          <span class="chip"><span class="chip-dot" aria-hidden="true"></span>Project Tracking</span>
+          <span class="chip"><span class="chip-dot" aria-hidden="true"></span>Vendor Control</span>
+          <span class="chip"><span class="chip-dot" aria-hidden="true"></span>Payment Visibility</span>
+          <span class="chip"><span class="chip-dot" aria-hidden="true"></span>Team Attendance</span>
+        </div>
+        <div class="choice-grid fade-up fade-up-d4">
+          <article class="choice-card choice-card-blue">
+            <div class="card-badge badge-blue">Start instantly</div>
+            <div class="card-icon-row">
+              <div class="card-icon icon-blue" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+              </div>
+              <h2 class="card-title">Sign Up Now</h2>
+            </div>
+            <p class="card-body">Get your interior business organized from day one. Full access to every module including leads, BOQs, projects, and beyond.</p>
+            <ul class="card-list" aria-label="Sign up benefits">
+              <li>Instant access, no setup fee</li>
+              <li>All modules unlocked from day one</li>
+              <li>Onboarding support included</li>
+            </ul>
+            <div>
+              <a href="https://konnectmojo.com/km-crm/#pricing" target="_blank" rel="noopener" class="btn btn-primary btn-lg">
+                Sign Up Now
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+              </a>
+            </div>
+          </article>
+          <article class="choice-card choice-card-orange">
+            <div class="card-badge badge-orange">Guided walkthrough</div>
+            <div class="card-icon-row">
+              <div class="card-icon icon-orange" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+              </div>
+              <h2 class="card-title">Book a Demo</h2>
+            </div>
+            <p class="card-body">See Sanyog in action before you commit. Our team will walk you through every module, tailored to your business.</p>
+            <ul class="card-list" aria-label="Demo benefits">
+              <li>30-minute personalised walkthrough</li>
+              <li>See your exact workflow in the CRM</li>
+              <li>Q&amp;A with the product team</li>
+            </ul>
+            <div>
+              <a href="https://book.konnectmojo.com/" target="_blank" rel="noopener" class="btn btn-orange">
+                Book a Demo
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="client-logos" aria-label="Active Sanyog clients">
+      <div class="wrap">
+        <div class="client-logo-panel">
+          <div class="client-logo-head">
+            <span class="client-logo-kicker">Active client studios</span>
+            <h2>Trusted by interior businesses across India</h2>
+          </div>
+          <div class="logo-marquee">
+            <div class="logo-track">
+              <div class="logo-set">
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/9%20square%20designs.jpeg" alt="9 Square Designs"></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/ADITI%20INFRA%20%26%20CONSTRUCTION.jpg" alt="Aditi Infra and Construction"></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/Amit%20associates.jpeg" alt="Amit Associates"></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/Antique%20designs%20.png" alt="Antique Designs"></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/Bhakti%20Interioprop.jpeg" alt="Bhakti Interioprop"></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/Build%20Interio.jpg" alt="Build Interio"></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/Creative%20Culture.jpeg" alt="Creative Culture"></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/CV%20Interiors%20.jpeg" alt="CV Interiors"></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/Degain%20Interiors.jpeg" alt="Degain Interiors"></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/DIGGINTERIORS.jpeg" alt="DIGG Interiors"></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/Estavio%20Design%20Studio.jpeg" alt="Estavio Design Studio"></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/Furnitt%20Design%20studio.jpeg" alt="Furnitt Design Studio"></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/Hascon%20Interiors%20.png" alt="Hascon Interiors"></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/House%20Of%20Meda.jpeg" alt="House Of Meda"></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/Inspire%20Interiors%20.jpeg" alt="Inspire Interiors"></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/INTRAYOR%20DESIGNS.png" alt="Intrayor Designs"></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/JB%20Interiors.jpeg" alt="JB Interiors"></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/Jomo%20Interiors%20.jpeg" alt="Jomo Interiors"></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/Js%20Interiors%20.jpg" alt="JS Interiors"></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/Kala%20Kruti%20Furnitures.jpeg" alt="Kala Kruti Furnitures"></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/Kawn%20India%20.png" alt="Kawn India"></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/Manya%20Interior%20%26%20Designer.jpeg" alt="Manya Interior and Designer"></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/Metarch%20studios.jpeg" alt="Metarch Studios"></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/MK%20Groups.png" alt="MK Groups"></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/Modulux%20intereo%20.png" alt="Modulux Intereo"></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/opport%20Interior.jpg" alt="Opport Interior"></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/Ram_S%20Group.png" alt="Ram S Group"></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/RK%20Infra%20%26%20Interior.jpg" alt="RK Infra and Interior"></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/Rococo.jpeg" alt="Rococo"></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/S%20decor%20.png" alt="S Decor"></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/s%20kube.png" alt="S Kube"></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/Sachin%20apte.jpeg" alt="Sachin Apte"></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/SEASUN%20GROUP.jpeg" alt="Seasun Group"></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/Secon%20Engineering.jpeg" alt="Secon Engineering"></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/Shine%20Homes.jpeg" alt="Shine Homes"></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/Shree%20vishwa.jpg" alt="Shree Vishwa"></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/SKI%20LLC.jpeg" alt="SKI LLC"></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/Sovishi.jpeg" alt="Sovishi"></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/Synergy%20Decor.jpg" alt="Synergy Decor"></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/THE%20HASHTAG%20STUDIO.png" alt="The Hashtag Studio"></div>
+              </div>
+              <div class="logo-set" aria-hidden="true">
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/9%20square%20designs.jpeg" alt=""></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/ADITI%20INFRA%20%26%20CONSTRUCTION.jpg" alt=""></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/Amit%20associates.jpeg" alt=""></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/Antique%20designs%20.png" alt=""></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/Bhakti%20Interioprop.jpeg" alt=""></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/Build%20Interio.jpg" alt=""></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/Creative%20Culture.jpeg" alt=""></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/CV%20Interiors%20.jpeg" alt=""></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/Degain%20Interiors.jpeg" alt=""></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/DIGGINTERIORS.jpeg" alt=""></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/Estavio%20Design%20Studio.jpeg" alt=""></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/Furnitt%20Design%20studio.jpeg" alt=""></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/Hascon%20Interiors%20.png" alt=""></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/House%20Of%20Meda.jpeg" alt=""></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/Inspire%20Interiors%20.jpeg" alt=""></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/INTRAYOR%20DESIGNS.png" alt=""></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/JB%20Interiors.jpeg" alt=""></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/Jomo%20Interiors%20.jpeg" alt=""></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/Js%20Interiors%20.jpg" alt=""></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/Kala%20Kruti%20Furnitures.jpeg" alt=""></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/Kawn%20India%20.png" alt=""></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/Manya%20Interior%20%26%20Designer.jpeg" alt=""></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/Metarch%20studios.jpeg" alt=""></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/MK%20Groups.png" alt=""></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/Modulux%20intereo%20.png" alt=""></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/opport%20Interior.jpg" alt=""></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/Ram_S%20Group.png" alt=""></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/RK%20Infra%20%26%20Interior.jpg" alt=""></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/Rococo.jpeg" alt=""></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/S%20decor%20.png" alt=""></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/s%20kube.png" alt=""></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/Sachin%20apte.jpeg" alt=""></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/SEASUN%20GROUP.jpeg" alt=""></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/Secon%20Engineering.jpeg" alt=""></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/Shine%20Homes.jpeg" alt=""></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/Shree%20vishwa.jpg" alt=""></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/SKI%20LLC.jpeg" alt=""></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/Sovishi.jpeg" alt=""></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/Synergy%20Decor.jpg" alt=""></div>
+                <div class="client-logo-card"><img src="Assets/Active-Client-Logos-Sanyog-Konnectmojo/THE%20HASHTAG%20STUDIO.png" alt=""></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-tag">One system for daily operations</span>
+          <h2 class="section-h">Everything Your Business Runs On</h2>
+          <p class="section-sub">Purpose-built modules that replace the patchwork of spreadsheets, group chats, and sticky notes.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feat-card">
+            <div class="feat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 11l-3 3-2-2"/></svg></div>
+            <h3>Lead &amp; Follow-Up Management</h3>
+            <p>Every enquiry captured, staged, and nudged with reminders so nothing slips through. Move leads from cold to signed without losing the thread.</p>
+          </article>
+          <article class="feat-card">
+            <div class="feat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg></div>
+            <h3>BOQs &amp; Proposals</h3>
+            <p>Build structured, itemised quotations that stay linked to the client. Version control, approval status, and sending all in one place.</p>
+          </article>
+          <article class="feat-card">
+            <div class="feat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+            <h3>Project &amp; Task Tracking</h3>
+            <p>Track every site, task, deadline, and responsible person. Know exactly where each project stands without a single status call.</p>
+          </article>
+          <article class="feat-card">
+            <div class="feat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
+            <h3>Vendor &amp; Purchase Control</h3>
+            <p>Coordinate vendors, plan purchases, and track material movement from a single dashboard with no more missed orders or double entries.</p>
+          </article>
+          <article class="feat-card">
+            <div class="feat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 2v20l4-2 4 2 4-2 4 2V2l-4 2-4-2-4 2z"/><path d="M8 10h8"/><path d="M8 14h6"/></svg></div>
+            <h3>Invoicing &amp; Payment Tracking</h3>
+            <p>Send invoices, track collections, flag overdue payments, and know your exact cash position per client, per project, right now.</p>
+          </article>
+          <article class="feat-card">
+            <div class="feat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s7-4.35 7-11a7 7 0 0 0-14 0c0 6.65 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+            <h3>Team Attendance &amp; Field Visits</h3>
+            <p>Geo-tagged check-ins, daily attendance, and site visit logs. Full visibility of where your team is and what they're working on.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="how">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-tag">Simple to get started</span>
+          <h2 class="section-h">Up and Running in 4 Steps</h2>
+        </div>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div><h4>Sign Up</h4><p>Create your account and set up your company profile in minutes.</p></div>
+          <div class="step"><div class="step-num">2</div><h4>Add Your Team</h4><p>Invite your team members and assign roles across the business.</p></div>
+          <div class="step"><div class="step-num amber">3</div><h4>Import Leads &amp; Projects</h4><p>Bring in existing clients, leads, and active projects from your sheets.</p></div>
+          <div class="step"><div class="step-num amber">4</div><h4>Run Your Business</h4><p>One system. Full clarity. No more scattered follow-ups or missed payments.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust">
+      <div class="wrap">
+        <div class="trust-card">
+          <div class="trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>
+          <p class="trust-text">Built for interior businesses that are <em>tired of managing everything on WhatsApp, Excel, and scattered follow-ups</em> and are ready for a system that actually fits how they work.</p>
+          <span class="trust-badge">Designed for growth</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="final">
+      <div class="wrap">
+        <div class="final-panel">
+          <div class="final-inner">
+            <div class="final-label"><span aria-hidden="true">✦</span> Ready when you are</div>
+            <h2 class="final-h">Bring your interior business<br>into one system today.</h2>
+            <p class="final-sub">Sign up and get full access, or book a demo and we'll show you how Sanyog works for your exact workflow.</p>
+            <div class="final-btns">
+              <a href="https://konnectmojo.com/km-crm/#pricing" target="_blank" rel="noopener" class="btn btn-white">
+                Sign Up Now
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+              </a>
+              <a href="https://book.konnectmojo.com/" target="_blank" rel="noopener" class="btn btn-outline-white">
+                Book a Demo
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <img src="Assets/sanyog%20png.png" alt="Sanyog iCRM" class="footer-logo">
+        <span class="footer-text">by KonnectMojo</span>
+      </div>
+      <p class="footer-text">© 2025 KonnectMojo. All rights reserved.</p>
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="https://konnectmojo.com/km-crm/#pricing" target="_blank" rel="noopener">Pricing</a>
+        <a href="https://book.konnectmojo.com/" target="_blank" rel="noopener">Book Demo</a>
+      </nav>
+    </div>
+  </footer>
+
+</body>
+</html>
